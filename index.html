@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار إلكتروني - تكنولوجيا المعلومات - مدرسة عثمان أحمد ث.م بنزة قرار</title>
+<style>
+:root {
+    --bg-main: #060b16;
+    --bg-card: #0f172a;
+    --bg-soft: #17233a;
+    --bg-input: #050a14;
+    --border-subtle: #243550;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent-sky: #38bdf8;
+    --accent-emerald: #10b981;
+    --accent-amber: #fbbf24;
+    --accent-red: #f87171;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+    background: radial-gradient(circle at top right, #0e243e 0%, var(--bg-main) 55%, #040812 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    line-height: 1.65;
+}
+.shell { min-height: 100vh; display: flex; flex-direction: column; }
+header {
+    background: linear-gradient(115deg, #0b1629 0%, #0c2d48 52%, #093b33 100%);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+header p { margin: 0; font-size: 13px; color: #7dd3fc; font-weight: 700; }
+header h1 { margin: 4px 0 0; font-size: 22px; color: #ffffff; font-weight: 800; }
+main {
+    max-width: 780px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 22px 16px;
+    flex: 1 1 auto;
+}
+.hidden { display: none !important; }
+.card {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(12, 20, 36, 0.96) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+}
+.login-card {
+    max-width: 440px;
+    margin: 24px auto 0;
+    text-align: center;
+}
+.icon-box {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 14px;
+    border-radius: 16px;
+    background: rgba(12, 74, 110, 0.45);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+.code-input {
+    width: 100%;
+    background: var(--bg-input);
+    color: #fff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 13px 16px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 800;
+    font-family: inherit;
+    outline: none;
+    margin: 14px 0;
+}
+.code-input:focus {
+    border-color: var(--accent-sky);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+.btn {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    color: #fff;
+    transition: transform 0.14s ease, filter 0.14s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.btn:active { transform: scale(0.98); }
+.btn-sky { background: linear-gradient(90deg, #0284c7, #0ea5e9); }
+.btn-emerald { background: linear-gradient(90deg, #059669, #10b981); }
+.btn-sky:hover, .btn-emerald:hover { filter: brightness(1.08); }
+.msg-box {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-align: center;
+    border: 1px solid transparent;
+}
+.msg-ok { background: rgba(6, 78, 59, 0.55); color: #a7f3d0; border-color: #10b981; }
+.msg-err { background: rgba(127, 29, 29, 0.55); color: #fecaca; border-color: #ef4444; }
+.msg-info { background: rgba(12, 74, 110, 0.5); color: #bae6fd; border-color: #38bdf8; }
+.msg-warn { background: rgba(120, 53, 15, 0.5); color: #fde68a; border-color: #f59e0b; }
+.top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+}
+.progress-pill {
+    background: rgba(12, 74, 110, 0.5);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #7dd3fc;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 9999px;
+}
+.section-head {
+    background: rgba(30, 41, 59, 0.85);
+    border-right: 4px solid var(--accent-emerald);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    margin: 16px 0 10px;
+}
+.section-head.mcq { border-right-color: var(--accent-sky); }
+.q-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+}
+.q-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.q-title { margin: 0; font-size: 15px; font-weight: 700; color: #fff; }
+.q-pts {
+    background: var(--bg-soft);
+    color: #6ee7b7;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+.opts-tf { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.opts-mcq { display: flex; flex-direction: column; gap: 8px; }
+.opt-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e2e8f0;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.opt-label:hover { background: #132038; border-color: #38bdf8; }
+.opt-label input { width: 17px; height: 17px; accent-color: #38bdf8; margin: 0; }
+.summary-box {
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 18px;
+    margin: 14px 0;
+    text-align: center;
+}
+.score-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 10px;
+}
+.score-num { font-size: 32px; font-weight: 800; color: #10b981; }
+.score-pct {
+    font-size: 17px;
+    font-weight: 800;
+    color: #7dd3fc;
+    background: rgba(12, 74, 110, 0.45);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 5px 14px;
+    border-radius: 12px;
+}
+.review-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    margin-bottom: 10px;
+}
+.review-card.is-correct { background: rgba(6, 78, 59, 0.25); border-color: rgba(16, 185, 129, 0.45); }
+.review-card.is-wrong { background: rgba(127, 29, 29, 0.25); border-color: rgba(248, 113, 113, 0.45); }
+.review-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.review-q { flex: 1; font-weight: 700; color: #f8fafc; font-size: 14px; }
+.review-status { font-weight: 800; font-size: 12.5px; white-space: nowrap; }
+.review-status.ok { color: #6ee7b7; }
+.review-status.err { color: #fca5a5; }
+.review-sub { font-size: 13px; margin-top: 4px; }
+.ans-ok-text { color: #6ee7b7; font-weight: 700; }
+.ans-err-text { color: #fca5a5; font-weight: 700; }
+.print-tip {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 8px;
+    text-align: center;
+}
+footer {
+    background: #091120;
+    border-top: 1px solid var(--border-subtle);
+    color: #64748b;
+    text-align: center;
+    font-size: 12px;
+    padding: 14px;
+}
+@media print {
+    @page { size: A4 portrait; margin: 6mm 7mm; }
+    html, body {
+        background: #fff !important;
+        color: #0f172a !important;
+        font-size: 15px !important;
+        line-height: 1.28 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .no-print { display: none !important; }
+    header {
+        background: #fff !important;
+        color: #0f172a !important;
+        border-bottom: 2px solid #0f172a !important;
+        box-shadow: none !important;
+        padding: 4px 6px !important;
+        margin-bottom: 6px !important;
+    }
+    header p, header h1 { color: #0f172a !important; font-size: 15px !important; margin: 0 !important; }
+    main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+    #resultScreen {
+        background: #fff !important;
+        color: #0f172a !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+    .summary-box {
+        background: #f8fafc !important;
+        border: 1.5px solid #94a3b8 !important;
+        color: #0f172a !important;
+        padding: 6px 10px !important;
+        margin: 0 0 6px !important;
+        border-radius: 6px !important;
+    }
+    .summary-box p, .score-num, .score-pct { color: #0f172a !important; font-size: 15px !important; margin: 0 !important; background: none !important; border: none !important; padding: 0 !important; }
+    .section-head {
+        background: #e2e8f0 !important;
+        color: #0f172a !important;
+        border-right: 4px solid #0284c7 !important;
+        padding: 3px 8px !important;
+        margin: 5px 0 3px !important;
+        font-size: 15px !important;
+        border-radius: 4px !important;
+    }
+    .review-card {
+        background: #fff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 4px 8px !important;
+        margin-bottom: 3px !important;
+        border-radius: 5px !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    .review-card.is-correct { border-right: 4px solid #059669 !important; }
+    .review-card.is-wrong { border-right: 4px solid #dc2626 !important; }
+    .review-q, .review-status, .review-sub { font-size: 15px !important; color: #0f172a !important; }
+    .review-status.ok, .ans-ok-text { color: #065f46 !important; }
+    .review-status.err, .ans-err-text { color: #991b1b !important; }
+    footer { display: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+    <header>
+        <p>إدارة منفلوط التعليمية - مدرسة عثمان أحمد ث.م بنزة قرار</p>
+        <h1>اختبار إلكتروني - تكنولوجيا المعلومات</h1>
+    </header>
+
+    <main>
+        <div id="msgBox" class="msg-box hidden no-print"></div>
+
+        <section id="loginScreen" class="card login-card no-print">
+            <div class="icon-box">🎓</div>
+            <h2 style="margin:0 0 6px; font-size:21px; font-weight:800; color:#fff;">تسجيل دخول الطالب</h2>
+            <p style="margin:0; font-size:13.5px; color:#94a3b8;">أدخل الكود الخاص بك للبدء في الاختبار أو لمراجعة نتيجتك السابقة.</p>
+            <input type="text" id="studentCodeInput" class="code-input" placeholder="أدخل كود الطالب هنا">
+            <button type="button" class="btn btn-sky" onclick="loginStudent()">دخول للاختبار</button>
+        </section>
+
+        <section id="quizScreen" class="hidden no-print">
+            <div class="top-bar">
+                <div>
+                    <div id="activeStudentName" style="font-weight:800; color:#fff; font-size:15px;"></div>
+                    <div id="activeStudentCode" style="font-size:12px; color:#94a3b8;"></div>
+                </div>
+                <div id="progressText" class="progress-pill">تمت الإجابة: 0 / 0</div>
+            </div>
+            <form id="questionsContainer"></form>
+            <div style="margin-top:12px;">
+                <button type="button" class="btn btn-emerald" onclick="submitExam()">إنهاء وإرسال الاختبار ✅</button>
+            </div>
+        </section>
+
+        <section id="resultScreen" class="card hidden">
+            <h2 id="resTitleHeading" class="no-print" style="margin:0 0 10px; text-align:center; font-size:23px; font-weight:800; color:#10b981;">تم تسليم الاختبار بنجاح!</h2>
+            <div id="alreadySubmittedBanner" class="msg-box msg-warn hidden no-print">
+                لقد قمت بتسليم هذا الاختبار مسبقاً — هذا وضع المراجعة فقط ولا يمكن الإرسال مرة ثانية.
+            </div>
+            <div class="summary-box">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px;">
+                    <p id="resStudentName" style="margin:0; font-weight:800; color:#fff; font-size:16px;"></p>
+                    <p id="resStudentCode" style="margin:0; color:#94a3b8; font-size:13.5px;"></p>
+                    <p id="resTimestamp" style="margin:0; color:#94a3b8; font-size:12.5px;"></p>
+                </div>
+                <div class="score-line">
+                    <div id="resScore" class="score-num"></div>
+                    <div id="resPercentage" class="score-pct"></div>
+                </div>
+            </div>
+            <div id="webhookStatus" class="msg-box hidden no-print"></div>
+            <div class="no-print" style="text-align:center; margin-top:10px;">
+                <button type="button" class="btn btn-emerald" style="max-width:420px; margin:0 auto;" onclick="printReport()">📄 تحميل / حفظ النتيجة والأسئلة كملف PDF (صفحة واحدة)</button>
+                <div class="print-tip">إذا لم تفتح نافذة الطباعة تلقائياً، افتح الرابط في Chrome أو Safari ثم اختر الطباعة ← حفظ كـ PDF.</div>
+            </div>
+            <div style="margin-top:22px; padding-top:16px; border-top:1px solid #243550;">
+                <h3 style="margin:0 0 12px; font-size:17px; font-weight:800; color:#7dd3fc;">📋 مراجعة الأسئلة والإجابات والدرجات</h3>
+                <div id="reviewList"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="no-print">إدارة منفلوط التعليمية - مدرسة عثمان أحمد ث.م بنزة قرار</footer>
+</div>
+
+<script>
+const EXAM_DATA = {"examId":"EXAM-20261223-4545","eduAdmin":"إدارة منفلوط التعليمية","schoolName":"مدرسة عثمان أحمد ث.م بنزة قرار","examTitle":"اختبار إلكتروني - تكنولوجيا المعلومات","scriptUrl":"https://script.google.com/macros/s/AKfycbwdhYZH1_vJhCADZDlaFN2jicrhvls2WMhxOvcHc50kjzZOXwNOkoI508kI4aWQICwX/exec","students":[{"code":"474703444","name":"اسماء احمد عبد الكريم عبد السلام"},{"code":"474905149","name":"اسماء حسين مصطفي حسين"},{"code":"474703977","name":"اسماء صلاح شفيق فهيم حمدان"},{"code":"474996175","name":"اسماء محمود محمد جاد"},{"code":"474768509","name":"اماني غالي علي محمد"},{"code":"475452557","name":"امنية محمد عبد التواب راشد"},{"code":"472670985","name":"اميرة سعد طه عبد اللطيف"},{"code":"474873383","name":"امیره عبد الرحيم عبد الحميد عبد العال"},{"code":"475197653","name":"ايريني فوزى عجيب صاروفيم"},{"code":"490523370","name":"ايريني ناصر جمال منصور ميخائيل"},{"code":"475333427","name":"ايه علاء عبد العزيز عبداللاه"},{"code":"474956473","name":"بسنت خالد محمد محمد"},{"code":"474520390","name":"بسنت ياسر احمد عبد الباسط"},{"code":"474996561","name":"جميلة احمد عبدار شيد عبد السميع"},{"code":"475919020","name":"جنی سالم احمد سالم"},{"code":"475823943","name":"حبيبه مراد على ابوالوفا"},{"code":"472687425","name":"حبيبة مصطفي عبد الرشيد محمود"},{"code":"474705457","name":"حسناء احمد عبد المعز مصطفي"},{"code":"472687769","name":"حنان خالد علي عبد الواحد"},{"code":"475052477","name":"رانيا عاطف عبد التواب عابد"},{"code":"475020074","name":"رانيا محمد عبد الرشيد محمود"},{"code":"475323176","name":"رانيا ناصر محمد سيد"},{"code":"474527398","name":"رحاب عبد الرحمن محمد عبد الرحمن"},{"code":"471978079","name":"رحمة ابراهيم عبد العزيز عبد الحافظ"},{"code":"474878699","name":"رحمه عبد العزيز امبارك عبد العزيز"},{"code":"474996321","name":"مروه محمود محمد سعيد"},{"code":"474956599","name":"ابو عبيده أحمد محمد محمد"},{"code":"475058521","name":"احمد عاطف سليمان رمضان"},{"code":"475116673","name":"احمد محمد احمد سليم"},{"code":"474925731","name":"احمد محمد عزت عبد الباسط"},{"code":"472632088","name":"احمد وليد محمد عبد القادر"},{"code":"463644141","name":"اسلام عبد العال على حسين"},{"code":"474701734","name":"بلال عطا على محمد"},{"code":"474702053","name":"بيتر ناجي وليم يني"},{"code":"475824057","name":"حسام عبد العزيز محمود سلیمان"},{"code":"474695827","name":"حسن حمدی حسن سالم حمدان"},{"code":"471853207","name":"حسن سید حسن محمد"},{"code":"474995019","name":"حمدي علي حمدي محمد"},{"code":"474694205","name":"حمزة احمد ابو العيون عبد النعيم محمود"},{"code":"468522411","name":"زیاد احمد علي احمد"},{"code":"474947648","name":"مصطفى عادل محمد زکی محمود"},{"code":"475823903","name":"رحمه احمد رفيق عبد الرشيد"},{"code":"475067769","name":"رغد حسن شحاته محمد"},{"code":"475824044","name":"رغده فرغلى عبدالستار سليمان"},{"code":"475919100","name":"ريم محمد حسام الدین احمد سالم"},{"code":"475023596","name":"زبیده نصر الدین محمد احمد"},{"code":"474706002","name":"سلمي ابراهيم محمد موسي"},{"code":"474878361","name":"سلمي حسني مبارك عبد العزيز"},{"code":"471546811","name":"سلمي علي عبد الباسط حسين"},{"code":"472671980","name":"سلمي محمد سيد رمضان"},{"code":"474812372","name":"سما احمد حلمي حافظ"},{"code":"474844102","name":"سما جمال عبد العظيم فرغلي"},{"code":"476331185","name":"شرین محمد احمد حسین"},{"code":"474924573","name":"شهد جمال مصطفي حسب النبي"},{"code":"475032086","name":"شهد حمدان يونس حسانين"},{"code":"474703616","name":"شهد سيد عبد الكريم عبد السلام"},{"code":"469903495","name":"شهد ممدوح خلف متولي"},{"code":"475283817","name":"غاده عادل خلاف عبد العال"},{"code":"472227033","name":"فاطمة منتصر فنجرى عبد الرؤف"},{"code":"475036659","name":"کاترین مدحت كيرلس عبد النور"},{"code":"475919044","name":"كريمة كرم سلامة مراد"},{"code":"475123576","name":"ماهيتاب فرج ابو العلا عبد الحميد"},{"code":"475333228","name":"مریم خالد سمير عبد الحافظ"},{"code":"475020649","name":"مریم رضا مصطفي محمد"},{"code":"475051936","name":"مريم سعد محمد موسى"},{"code":"474724627","name":"مریم سیدهم بولس سيدهم"},{"code":"474705378","name":"زیاد محمود محمد عبد السلام"},{"code":"471849471","name":"سيف عبد العظيم سعيد احمد"},{"code":"475342204","name":"عامر محمد عامر علي"},{"code":"474706420","name":"عبد الراضي عبد الحكيم طلعت فهيم"},{"code":"472634907","name":"عبد الرحمن اشرف احمد محمد"},{"code":"475176806","name":"عبد الله سید احمد محمد"},{"code":"475020529","name":"عبد الله محمد مصطفي محمد"},{"code":"494441442","name":"عبد الرحمن ياسر عبدالله محمد"},{"code":"475132589","name":"محمد احمد حمدى عبد العزيز"},{"code":"474879297","name":"محمد احمد عبد الرشيد قاسم"},{"code":"475919187","name":"محمد بدر حمادة ايوب"},{"code":"475052342","name":"محمد جمال رمضان عبد الفضيل"},{"code":"475058439","name":"محمد جمال عبد الرشيد سيد"},{"code":"471976603","name":"محمد حسن محمد حسن"},{"code":"474766701","name":"محمد خلف عبد الرشيد مصطفي"},{"code":"476263406","name":"مریم شریف احمد عبد العظيم"},{"code":"471976956","name":"مريم عبد العال سلامة عبد العال"},{"code":"472673291","name":"مريم عصام زكريا احمد"},{"code":"474656658","name":"مریم عماد جرجس عبدة"},{"code":"476062358","name":"مريم عمرو عبد الله محمد رستم"},{"code":"475128225","name":"مريم فرغلى ابو حسيبه فرغلى"},{"code":"474906923","name":"مریم محمد سيد عبد الناصر"},{"code":"502573491","name":"مريم محمد فتحى عبد العظيم حسانين"},{"code":"474705525","name":"مریم محمود نتعي مصطفي"},{"code":"474746828","name":"مریم هاشم خليفه عبد الرحمن"},{"code":"474768532","name":"ملك عبد الباقي فرغلي محمد"},{"code":"472835988","name":"ملك علاء ممدوح محمود أبوالوفا"},{"code":"474906528","name":"ملك محمد عبد الباسط ابو العلا"},{"code":"474811568","name":"ملك مصطفي علي ياسين"},{"code":"475918843","name":"ملك نبيل محمد حمزة"},{"code":"475023206","name":"منار عمر محمد عمر"},{"code":"475452614","name":"منة الله عبد الرحمن محمد عبد الحميد"},{"code":"474790852","name":"منه عرفات احمد عيسى"},{"code":"474692433","name":"ميادة عامر نادي جبر ابو العلا"},{"code":"474996111","name":"ناديه مصطفي محمد احمد"},{"code":"468499824","name":"ندا أسامه مرسى أحمد"},{"code":"472674385","name":"ندى جمال عبد الله محمود"},{"code":"471845020","name":"هاجر حمدي احمد جمعه"},{"code":"475823949","name":"هايدى على محمود سليمان"},{"code":"474701892","name":"هند محمود محمد احمد"},{"code":"475824003","name":"يارا على محمود سليمان"},{"code":"475144295","name":"محمد رضا جابر حسن"},{"code":"463868080","name":"محمد عبد العزيز فاروق محمد"},{"code":"475175263","name":"محمد علاء حمزاوي ابراهيم"},{"code":"472648023","name":"محمد منتصر محمد على"},{"code":"474519567","name":"محمود سعد محمود ذكي"},{"code":"475058535","name":"محمود علي فتحي خلف"},{"code":"474737911","name":"مصطفی احمد محمد شوقی محمد"},{"code":"475918653","name":"مصطفى عبد الباسط رفيق عبد الحكيم"},{"code":"475020707","name":"مصطفي احمد زكريا مصطفي"},{"code":"474706512","name":"مصطفي محمد نادى احمد"},{"code":"475058559","name":"مصطفي نصر مصطفي محمد"},{"code":"472836763","name":"معاذ علاء مرسي أحمد مرسي"},{"code":"474702589","name":"مهاب عاطف مصطفي علي"},{"code":"474526672","name":"مؤمن احمد عبد الحكيم محمد"},{"code":"475023316","name":"يوسف امیر رمضان عبد اللاه"},{"code":"475176709","name":"خالد وليد عبد القادر شعبان"},{"code":"81992","name":"mostafa_alhagali"}],"tfBank":[],"mcqBank":[{"id":"MCQ_1","type":"mcq","text":"أي مما يلي يمثل المعلومات؟","options":["الحقائق الخام","ما يحمل معنى أو قيمة للمتلقي","رموز غير مفهومة"],"answerIndex":1,"points":1},{"id":"MCQ_2","type":"mcq","text":"المعرفة تعني","options":["نسخ المعلومات","تحليل وتنظيم المعلومات لحل المشكلات","البيانات الخام"],"answerIndex":1,"points":1},{"id":"MCQ_3","type":"mcq","text":"أي مما يلي يعتبر مصدرا للمعلومات الأولية؟","options":["كتاب مدرسي","تقرير تجربة شخصية","صحيفة يومية"],"answerIndex":1,"points":1},{"id":"MCQ_4","type":"mcq","text":"المعلومات الثانوية يتم الحصول عليها من","options":["المصدر الأصلي مباشرة","طرف ثالث مثل الكتب والصحف","التجربة الشخصية فقط"],"answerIndex":1,"points":1},{"id":"MCQ_5","type":"mcq","text":"من خصائص المعلومات أنها","options":["تختفي تماما بعد نشرها على الإنترنت","تتميز بالاستمرارية فلا يمكن محوها بالكامل بعد نشرها","لا يمكن نسخها"],"answerIndex":1,"points":1},{"id":"MCQ_6","type":"mcq","text":"من أمثلة وسائط التعبير","options":["النصوص والصور والفيديو","أقراص DVD فقط","التلفزيون فقط"],"answerIndex":0,"points":1},{"id":"MCQ_7","type":"mcq","text":"الثقافة الإعلامية تعني","options":["حفظ المعلومات فقط","القدرة على تفسير المعلومات من الوسائط بدقة","نشر أي خبر دون تحقق"],"answerIndex":1,"points":1},{"id":"MCQ_8","type":"mcq","text":"من أخلاقيات المعلومات","options":["احترام حقوق النشر والخصوصية","نشر الصور المحمية دون إذن","انتحال الهوية"],"answerIndex":0,"points":1},{"id":"MCQ_9","type":"mcq","text":"وسائط النقل أو الإرسال تتضمن","options":["أقراص DVD","التلفزيون والراديو","النصوص والصور"],"answerIndex":1,"points":1},{"id":"MCQ_10","type":"mcq","text":"أي مما يلي يعد انتهاكا لأخلاقيات المعلومات؟","options":["التحقق من المصادر","نشر صور محمية بحقوق نشر دون إذن","احترام الخصوصية"],"answerIndex":1,"points":1},{"id":"MCQ_11","type":"mcq","text":"أي مما يلي يعتبر انتحال هوية؟","options":["مشاركة فيديو","ادعاء شخصية شخص آخر لسرقة الحسابات","استخدام الهاتف أثناء المشي"],"answerIndex":1,"points":1},{"id":"MCQ_12","type":"mcq","text":"إدمان الإنترنت واستخدام الهاتف أثناء المشي من","options":["فوائد الهواتف الذكية","المشكلات المرتبطة بالهواتف الذكية","أنواع البيانات الأساسية"],"answerIndex":1,"points":1},{"id":"MCQ_13","type":"mcq","text":"من البيانات الشخصية الحساسة","options":["الاسم فقط","العرق والديانة والحالة الصحية","تاريخ الميلاد فقط"],"answerIndex":1,"points":1},{"id":"MCQ_14","type":"mcq","text":"سياسة الخصوصية في الشركات تهدف إلى","options":["جمع البيانات دون إخبار العملاء","توضيح كيفية جمع وحماية بيانات العملاء","بيع البيانات للجميع"],"answerIndex":1,"points":1},{"id":"MCQ_15","type":"mcq","text":"أي مما يلي يعتبر بيانات أساسية؟","options":["رقم البطاقة القومي","بصمة العين","تاريخ الميلاد"],"answerIndex":0,"points":1},{"id":"MCQ_16","type":"mcq","text":"أي من الحقوق التالية يحمي المصالح الاقتصادية للمشاهير؟","options":["حق الخصوصية","حقوق الصورة","حقوق الدعاية"],"answerIndex":2,"points":1},{"id":"MCQ_17","type":"mcq","text":"الترخيص الذي تحصل عليه الشركات من الجهة المنظمة للتأكد من التزامها بحماية البيانات يسمى","options":["نظام الاعتراض","سياسة الخصوصية","ترخيص مركز حماية البيانات الشخصية"],"answerIndex":2,"points":1},{"id":"MCQ_18","type":"mcq","text":"المعرفة والتحقق المتبادل Cross-checking يساعدان على","options":["نشر الشائعات","التأكد من صحة المعلومات من أكثر من مصدر","حذف البيانات"],"answerIndex":1,"points":1},{"id":"MCQ_19","type":"mcq","text":"أنواع الوسائط الثلاثة كما وردت في الكتاب هي","options":["وسائط التعبير ووسائط النقل ووسائط التخزين","التلفزيون والراديو فقط","النص والصورة فقط"],"answerIndex":0,"points":1},{"id":"MCQ_20","type":"mcq","text":"العلامة الجغرافية Geotagging تعني","options":["اسم المستخدم","معلومات خطوط الطول والعرض المضمنة في الصور والفيديو","كلمة المرور"],"answerIndex":1,"points":1},{"id":"MCQ_21","type":"mcq","text":"مشكلة قيام شخص بانتحال شخصية فرد أو مؤسسة لسرقة الهويات أو كلمات المرور تسمى","options":["انتحال الشخصية","الثقافة الإعلامية","إدمان الإنترنت"],"answerIndex":0,"points":1},{"id":"MCQ_22","type":"mcq","text":"البيانات الشخصية الحساسة تشمل","options":["الاسم وتاريخ الميلاد","العرق والديانة والحالة الصحية وبصمة العين","رقم الهاتف فقط"],"answerIndex":1,"points":1},{"id":"MCQ_23","type":"mcq","text":"نظام الموافقة المسبقة في حماية البيانات يعني","options":["الاعتراض بعد جمع البيانات","الحصول على موافقة الشخص قبل جمع بياناته","بيع البيانات دون إذن"],"answerIndex":1,"points":1},{"id":"MCQ_24","type":"mcq","text":"تنقسم حقوق الملكية الفكرية إلى","options":["حقوق نشر فقط","حقوق ملكية صناعية وحقوق نشر","براءات اختراع فقط"],"answerIndex":1,"points":1},{"id":"MCQ_25","type":"mcq","text":"فترة حماية براءات الاختراع هي","options":["7 سنوات","10 سنوات","20 سنة"],"answerIndex":2,"points":1},{"id":"MCQ_26","type":"mcq","text":"حقوق النشر تثبت","options":["بعد التسجيل الرسمي فقط","لحظة إنشاء العمل ولا تتطلب تسجيلا رسميا","بعد وفاة المؤلف فقط"],"answerIndex":1,"points":1},{"id":"MCQ_27","type":"mcq","text":"من العناصر الأساسية لأمن المعلومات","options":["السرية والسلامة والتوافر","السرعة والسلامة والتوافر","السرية فقط"],"answerIndex":0,"points":1},{"id":"MCQ_28","type":"mcq","text":"الغرض من حقوق النشر يتمثل في","options":["ضمان الاستخدام العادل وحماية الحقوق","منع جميع أشكال الاقتباس","السماح بالتعدي على الملكية الفكرية"],"answerIndex":0,"points":1},{"id":"MCQ_29","type":"mcq","text":"أي من تراخيص المشاع الإبداعي يسمح باستخدام العمل بشرط ذكر اسم المؤلف؟","options":["NC غير تجاري","ND لا مشتقات","BY نسبة الفضل للمبدع"],"answerIndex":2,"points":1},{"id":"MCQ_30","type":"mcq","text":"أي من البرمجيات الخبيثة تعمل على تكرار نفسها والانتشار عبر الإنترنت؟","options":["حصان طروادة","الدودة Worm","برامج التجسس"],"answerIndex":1,"points":1},{"id":"MCQ_31","type":"mcq","text":"أي من التهديدات التالية يقوم بجمع المعلومات الشخصية دون علم المستخدم؟","options":["برامج الفدية","برامج التجسس","الفيروسات"],"answerIndex":1,"points":1},{"id":"MCQ_32","type":"mcq","text":"برامج الفدية تستخدم لـ","options":["حماية البيانات ومنع الفقد","تشفير البيانات وابتزاز المستخدم لدفع فدية","جمع المعلومات فقط"],"answerIndex":1,"points":1},{"id":"MCQ_33","type":"mcq","text":"من حقوق الملكية الصناعية","options":["براءات الاختراع والعلامات التجارية","حقوق النشر فقط","الحقوق المجاورة فقط"],"answerIndex":0,"points":1},{"id":"MCQ_34","type":"mcq","text":"الفرق الأساسي بين براءات الاختراع والعلامات التجارية أن","options":["البراءة تحمي الاختراع التقني الجديد والعلامة تميز منتجا أو خدمة","كلاهما يحميان الاسم فقط","العلامة تحمي الاختراع"],"answerIndex":0,"points":1},{"id":"MCQ_35","type":"mcq","text":"الحقوق المجاورة تحمي","options":["المؤلف فقط","المطربين والممثلين وفناني الأداء","المخترعين فقط"],"answerIndex":1,"points":1},{"id":"MCQ_36","type":"mcq","text":"مبدأ الشكلية في الملكية الصناعية يعني","options":["عدم الحاجة لأي إجراء","اشتراط التسجيل والإجراءات الرسمية للحماية","الحماية لحظة الإنشاء"],"answerIndex":1,"points":1},{"id":"MCQ_37","type":"mcq","text":"مدة حماية حقوق النشر هي","options":["20 سنة","حياة المبدع بالإضافة إلى 50 سنة بعد وفاته","10 سنوات"],"answerIndex":1,"points":1},{"id":"MCQ_38","type":"mcq","text":"الاقتباس يعد استخداما مشروعا عندما","options":["ينسب العمل لغير مؤلفه","يتم استيفاء متطلبات محددة مثل ذكر المصدر وعدم الإخلال بالاستغلال العادل","ينشر العمل كاملا"],"answerIndex":1,"points":1},{"id":"MCQ_39","type":"mcq","text":"من الاستثناءات التي يسمح فيها بنسخ مصنف دون إذن","options":["إعادة بيع نسخ تجارية","الاستنساخ داخل المؤسسات التعليمية دون الإخلال بالاستغلال العادل","نشر فيلم كامل على موقع عام"],"answerIndex":1,"points":1},{"id":"MCQ_40","type":"mcq","text":"برنامج الفدية Ransomware يقوم بـ","options":["حذف الفيروسات","تشفير ملفات المستخدم والمطالبة بفدية لفك التشفير","تسريع الإنترنت"],"answerIndex":1,"points":1},{"id":"MCQ_41","type":"mcq","text":"حصان طروادة Trojan horse هو","options":["برنامج يتخفى في برنامج شرعي لتنفيذ أعمال ضارة","برنامج مكافحة فيروسات","نظام تشغيل"],"answerIndex":0,"points":1},{"id":"MCQ_42","type":"mcq","text":"عند العثور على ملف موسيقى محمي بحقوق نشر على موقع غير رسمي يجب","options":["إعادة نشره فورا","التحقق من مصدره وحقوقه وعدم استخدامه أو إعادة نشره دون إذن","بيعه"],"answerIndex":1,"points":1},{"id":"MCQ_43","type":"mcq","text":"الهندسة الاجتماعية Social Engineering تستهدف","options":["الأجهزة فقط","العنصر البشري وخداعه للحصول على معلومات","الشبكات فقط"],"answerIndex":1,"points":1},{"id":"MCQ_44","type":"mcq","text":"هجوم حجب الخدمة DoS يعتمد على","options":["جهاز واحد يغرق الخادم بطلبات كثيرة","أجهزة كثيرة موزعة","تشفير البيانات"],"answerIndex":0,"points":1},{"id":"MCQ_45","type":"mcq","text":"هجوم حجب الخدمة الموزعة DDoS يعتمد على","options":["جهاز واحد فقط","أجهزة كثيرة موزعة تهاجم الخادم معا","برنامج واحد فقط"],"answerIndex":1,"points":1},{"id":"MCQ_46","type":"mcq","text":"بروتوكول HTTPS يحمي البيانات المنقولة عبر الإنترنت عن طريق","options":["نقلها كنص واضح","تشفير البيانات أثناء النقل","حذف البيانات"],"answerIndex":1,"points":1},{"id":"MCQ_47","type":"mcq","text":"البايت Byte يساوي","options":["4 بت","8 بت","16 بت"],"answerIndex":1,"points":1},{"id":"MCQ_48","type":"mcq","text":"البت Bit يمثل الحالة الكهربائية","options":["وجود جهد أو عدمه أي 1 أو 0","أي رقم من 0 إلى 9","أي حرف"],"answerIndex":0,"points":1},{"id":"MCQ_49","type":"mcq","text":"النظام الثنائي يعتمد على الرقمين","options":["0 و 1","0 و 9","A و F"],"answerIndex":0,"points":1},{"id":"MCQ_50","type":"mcq","text":"حجم ملف نصي يحتوي على 2048 حرفا بالكيلوبايت يساوي","options":["1 KB","2 KB","2048 KB"],"answerIndex":1,"points":1},{"id":"MCQ_51","type":"mcq","text":"التقنية التي تطبق مبدأ شيء تعرفه وشيء تملكه هي","options":["برامج مكافحة الفيروسات","المصادقة ثنائية العوامل 2FA","جدار الحماية"],"answerIndex":1,"points":1},{"id":"MCQ_52","type":"mcq","text":"هجوم التصيد الإلكتروني Phishing يعتمد أساسا على","options":["استغلال الثغرات البرمجية فقط دون التواصل مع المستخدم","خداع المستخدم عبر رسائل أو روابط زائفة للحصول على بياناته","تشفير الجهاز فقط"],"answerIndex":1,"points":1},{"id":"MCQ_53","type":"mcq","text":"1024 ميجابايت MB تعادل","options":["KB","GB","TB"],"answerIndex":1,"points":1},{"id":"MCQ_54","type":"mcq","text":"الجهاز الذي يعمل كحاجز أمني لمراقبة وتصفية حركة البيانات يسمى","options":["الخادم السحابي","جدار الحماية Firewall","المحول Switch"],"answerIndex":1,"points":1},{"id":"MCQ_55","type":"mcq","text":"زيادة عدد البتات المستخدمة في تمثيل البيانات","options":["تقلل عدد الاحتمالات","تزيد عدد الاحتمالات المتاحة للتشفير","لا تؤثر"],"answerIndex":1,"points":1},{"id":"MCQ_56","type":"mcq","text":"أصغر وحدة لقياس البيانات داخل الحاسب وتأخذ القيمة 0 أو 1 هي","options":["البايت Byte","البت Bit","الكيلوبايت KB"],"answerIndex":1,"points":1},{"id":"MCQ_57","type":"mcq","text":"الترتيب التصاعدي الصحيح لوحدات قياس البيانات هو","options":["TB < GB < MB < KB < Byte < Bit","TB < MB < GB < KB < Bit < Byte","Bit < Byte < KB < MB < GB < TB"],"answerIndex":2,"points":1},{"id":"MCQ_58","type":"mcq","text":"عدد البايتات في ملف حجمه 5 KB يساوي","options":["5 بايت","5120 بايت","1024 بايت"],"answerIndex":1,"points":1},{"id":"MCQ_59","type":"mcq","text":"عدد الاحتمالات عند استخدام 4 بت يساوي 2 أس 4 أي","options":["8","12","16"],"answerIndex":2,"points":1},{"id":"MCQ_60","type":"mcq","text":"العدد العشري 13 في النظام الثنائي يساوي","options":["1011","1101","1110"],"answerIndex":1,"points":1},{"id":"MCQ_61","type":"mcq","text":"القيمة العشرية للعدد الثنائي 1011 تساوي","options":["9","11","13"],"answerIndex":1,"points":1},{"id":"MCQ_62","type":"mcq","text":"التشفير Encryption يعني","options":["حذف البيانات","تحويل البيانات إلى رموز غير مفهومة لحمايتها من الاطلاع غير المصرح به","نسخ البيانات"],"answerIndex":1,"points":1},{"id":"MCQ_63","type":"mcq","text":"النص الصريح Plaintext هو","options":["النص بعد التشفير","النص قبل التشفير والمقروء","كلمة المرور"],"answerIndex":1,"points":1},{"id":"MCQ_64","type":"mcq","text":"النص المشفر Ciphertext هو","options":["النص قبل التشفير","النص بعد التشفير وغير المفهوم","النص المحذوف"],"answerIndex":1,"points":1},{"id":"MCQ_65","type":"mcq","text":"مبدأ أقل الصلاحيات Least Privilege يعني","options":["إعطاء كل موظف كل الصلاحيات","إعطاء المستخدم أقل صلاحيات يحتاجها لعمله فقط","منع الجميع من العمل"],"answerIndex":1,"points":1},{"id":"MCQ_66","type":"mcq","text":"النسخ الاحتياطي Backup Data يساعد في","options":["زيادة الفيروسات","استعادة البيانات عند الكوارث والهجمات السيبرانية","حذف البيانات"],"answerIndex":1,"points":1},{"id":"MCQ_67","type":"mcq","text":"الفرق بين ASCII و Unicode أن","options":["ASCII يدعم لغات العالم و Unicode لا","ASCII يقتصر على الإنجليزية والرموز بينما Unicode يستوعب أنظمة كتابة بلدان العالم","كلاهما متطابقان"],"answerIndex":1,"points":1},{"id":"MCQ_68","type":"mcq","text":"التجسس المباشر Shoulder Surfing هو","options":["البحث في المهملات","التلصص على شاشة أو لوحة مفاتيح شخص آخر لسرقة كلمات المرور","التزوير"],"answerIndex":1,"points":1},{"id":"MCQ_69","type":"mcq","text":"الاحتيال بنقرة واحدة One-click fraud هو","options":["تشفير متماثل","النقر على رابط يؤدي تلقائيا إلى رسالة تدعي إبرام عقد وتطالب بالدفع","مصادقة ثنائية"],"answerIndex":0,"points":1},{"id":"MCQ_70","type":"mcq","text":"كلمة المرور لمرة واحدة OTP","options":["تستخدم مرات كثيرة","تتغير على فترات منتظمة ولا يمكن استخدامها إلا مرة واحدة فقط","لا تتغير أبدا"],"answerIndex":1,"points":1},{"id":"MCQ_71","type":"mcq","text":"النظام السادس عشر Hexadecimal يستخدم الرموز","options":["0 إلى 9 فقط","A إلى Z","0 إلى 9 و A إلى F"],"answerIndex":2,"points":1},{"id":"MCQ_72","type":"mcq","text":"الرقم السادس عشر الذي يقابل العدد الثنائي 1110 هو","options":["C","D","E"],"answerIndex":2,"points":1},{"id":"MCQ_73","type":"mcq","text":"النظام الذي يستوعب أنظمة الكتابة للبلدان في جميع أنحاء العالم هو","options":["ASCII","Unicode","Font"],"answerIndex":1,"points":1},{"id":"MCQ_74","type":"mcq","text":"قيمة الحرف A في النظام السادس عشر وفق جدول رموز الأحرف هي","options":["41","4A","1A"],"answerIndex":0,"points":1},{"id":"MCQ_75","type":"mcq","text":"بيانات شكل الأحرف المقابلة لرموز الأحرف تسمى","options":["ASCII","Unicode","Font"],"answerIndex":2,"points":1},{"id":"MCQ_76","type":"mcq","text":"عدد أنواع الأحرف التي يمكن تمثيلها باستخدام 1 Byte دون تقنيات خاصة هو","options":["64","128","256"],"answerIndex":2,"points":1},{"id":"MCQ_77","type":"mcq","text":"النظام الذي يختص فقط بالأحرف الأبجدية الرقمية الإنجليزية والرموز وأحرف التحكم هو","options":["Unicode","ASCII","Font"],"answerIndex":1,"points":1},{"id":"MCQ_78","type":"mcq","text":"رمز الحرف K في النظام السادس عشر هو","options":["4A","4B","4C"],"answerIndex":1,"points":1},{"id":"MCQ_79","type":"mcq","text":"المصطلح المستخدم لتحويل سلسلة نصية إلى رموز الحروف هو","options":["Decoding","Encoding","Font"],"answerIndex":1,"points":1},{"id":"MCQ_80","type":"mcq","text":"قاعدة كيفية تمثيل الأحرف والرموز في النظام الثنائي أو السادس عشر تسمى","options":["Character Code System","Font","Character Corruption"],"answerIndex":0,"points":1},{"id":"MCQ_81","type":"mcq","text":"عدد أنواع الأحرف التي يمكن أن يمثلها 2 Byte هو","options":["256","1024","65536"],"answerIndex":2,"points":1},{"id":"MCQ_82","type":"mcq","text":"العدد الثنائي 11011011 في النظام السادس عشر يساوي","options":["DB","D3","B6"],"answerIndex":0,"points":1},{"id":"MCQ_83","type":"mcq","text":"العدد السادس عشر 5A في النظام العشري يساوي","options":["90","85","95"],"answerIndex":0,"points":1},{"id":"MCQ_84","type":"mcq","text":"العدد السادس عشر BB في النظام الثنائي يساوي","options":["10111011","11001100","11110000"],"answerIndex":0,"points":1},{"id":"MCQ_85","type":"mcq","text":"العدد السادس عشر 7C في النظام العشري يساوي","options":["120","124","128"],"answerIndex":1,"points":1},{"id":"MCQ_86","type":"mcq","text":"ظاهرة تلف الأحرف Character Corruption تعني","options":["تحويل النص لرموز صحيحة","ظهور أحرف غير مفهومة بسبب استخدام ترميز غير متوافق","حذف النص"],"answerIndex":1,"points":1},{"id":"MCQ_87","type":"mcq","text":"العدد السادس عشر F9 في النظام الثنائي يساوي","options":["11111001","11110011","10011001"],"answerIndex":0,"points":1},{"id":"MCQ_88","type":"mcq","text":"العدد السادس عشر D3 في النظام العشري يساوي","options":["211","203","219"],"answerIndex":0,"points":1},{"id":"MCQ_89","type":"mcq","text":"الفرق بين رمز الحرف Character Code والخط Font أن","options":["الرمز هو القيمة الرقمية للحرف والخط هو شكل رسم الحرف","كلاهما نفس الشيء","الخط هو القيمة والرمز هو الشكل"],"answerIndex":0,"points":1},{"id":"MCQ_90","type":"mcq","text":"العدد الثنائي 01110110 في النظام السادس عشر يساوي","options":["76","67","7A"],"answerIndex":0,"points":1},{"id":"MCQ_91","type":"mcq","text":"العدد السادس عشر AB في النظام العشري يساوي","options":["171","168","175"],"answerIndex":0,"points":1},{"id":"MCQ_92","type":"mcq","text":"في عملية الجمع الثنائي عندما يصل المجموع إلى 2","options":["يتم الاستعارة من الخانة الأعلى","يتم ترحيل القيمة بمقدار منزلة واحدة أي كتابة 0 وترحيل 1","يتم حذف الرقم"],"answerIndex":1,"points":1},{"id":"MCQ_93","type":"mcq","text":"عند إجراء الطرح الثنائي عندما لا يكون المطروح منه كافيا","options":["يتم استعارة قيمة 2 من الخانة الأعلى التالية","يتم ترحيل قيمة 1 إلى الخانة الأعلى","يتم حذف الخانة"],"answerIndex":0,"points":1},{"id":"MCQ_94","type":"mcq","text":"تمثيل سلسلة نصية برموز الأحرف يسمى","options":["Font","Encoding","Character Corruption"],"answerIndex":1,"points":1},{"id":"MCQ_95","type":"mcq","text":"عند جمع 1 + 1 في النظام الثنائي تكون النتيجة","options":["0","1","10"],"answerIndex":2,"points":1},{"id":"MCQ_96","type":"mcq","text":"في عملية الطرح الثنائي عند استعارة 1 من الرقم الأعلى","options":["يصبح هناك 2 في الرقم الأدنى","يصبح هناك 1 في الرقم الأدنى","يصبح هناك 0 في الرقم الأدنى"],"answerIndex":0,"points":1},{"id":"MCQ_97","type":"mcq","text":"المصطلح الذي يطلق على القيمة الرقمية الفريدة المخصصة لكل حرف ورمز هو","options":["Font","Character Code","Encoding"],"answerIndex":1,"points":1},{"id":"MCQ_98","type":"mcq","text":"ناتج الجمع الثنائي 1010 + 0101 يساوي","options":["1111","1010","1001"],"answerIndex":0,"points":1},{"id":"MCQ_99","type":"mcq","text":"ناتج الطرح الثنائي 1010 - 0110 يساوي","options":["0100","0010","0110"],"answerIndex":0,"points":1},{"id":"MCQ_100","type":"mcq","text":"سلسلة الأحرف المقابلة لرمز الحرف بالنظام السادس عشر 5468616E6B596F7521 هي","options":["ThankYou!","Hello","Work"],"answerIndex":0,"points":1},{"id":"MCQ_101","type":"mcq","text":"سلسلة الأحرف المقابلة لرمز الحرف بالنظام السادس عشر 776f726b هي","options":["work","milk","thank"],"answerIndex":0,"points":1},{"id":"MCQ_102","type":"mcq","text":"كلمة MILK بالنظام السادس عشر لرموز أحرفها تبدأ بـ","options":["4D 49 4C 4B","4C 49 4D 4B","4D 4C 4B 49"],"answerIndex":0,"points":1},{"id":"MCQ_103","type":"mcq","text":"Decoding يعني","options":["تحويل النص إلى رموز","تحويل رموز الأحرف إلى نص مفهوم","حذف النص"],"answerIndex":1,"points":1},{"id":"MCQ_104","type":"mcq","text":"المتمم الأحادي One's Complement يتم الحصول عليه عن طريق","options":["إضافة 1","عكس كل الأرقام الثنائية بتبديل كل 0 إلى 1 وكل 1 إلى 0","حذف الأرقام"],"answerIndex":1,"points":1},{"id":"MCQ_105","type":"mcq","text":"لإيجاد المتمم الثنائي لعدد معين نقوم أولا بـ","options":["إيجاد المتمم الأحادي ثم نضيف القيمة 1 إلى أقل بت أهمية","إضافة 2","حذف أول بت"],"answerIndex":0,"points":1},{"id":"MCQ_106","type":"mcq","text":"المتمم الثنائي للعدد الثنائي 0101 هو","options":["1010","1011","1100"],"answerIndex":1,"points":1},{"id":"MCQ_107","type":"mcq","text":"المتمم الأحادي للعدد الثنائي 1100 هو","options":["0011","0100","1011"],"answerIndex":0,"points":1},{"id":"MCQ_108","type":"mcq","text":"المتمم الثنائي للعدد الثنائي 1001 يعادل","options":["0111","0110","1000"],"answerIndex":0,"points":1},{"id":"MCQ_109","type":"mcq","text":"المتمم الأحادي للعدد 0000 هو","options":["1111","0000","1010"],"answerIndex":0,"points":1},{"id":"MCQ_110","type":"mcq","text":"المتمم الثنائي للعدد الثنائي 0010 يساوي","options":["1110","1101","1111"],"answerIndex":0,"points":1},{"id":"MCQ_111","type":"mcq","text":"دور المتممات في العمليات الحسابية أنها","options":["تزيد التعقيد فقط","تمكن من إجراء الطرح عن طريق الجمع باستخدام المتمم الثنائي للمطروح","تمنع الجمع"],"answerIndex":1,"points":1},{"id":"MCQ_112","type":"mcq","text":"عند طرح عددين ثنائيين باستخدام المتمم الثنائي وظهور بت فائض في أقصى اليسار فإن ذلك","options":["يدل دائما على خطأ","يتم تجاهله لأنه يدل على أن الناتج موجب وصحيح","يعني حذف الناتج"],"answerIndex":1,"points":1},{"id":"MCQ_113","type":"mcq","text":"رقمنة الصور Image Digitization تعني","options":["حذف الصورة","تقطيع الصورة إلى شبكة من النقاط الصغرى البكسل وتحويلها لبيانات رقمية","طباعة الصورة"],"answerIndex":1,"points":1},{"id":"MCQ_114","type":"mcq","text":"وحدة البكسل Pixel هي","options":["أصغر وحدة في الصورة الرقمية","أكبر وحدة","نوع خط"],"answerIndex":0,"points":1},{"id":"MCQ_115","type":"mcq","text":"كلما زاد عدد وحدات البكسل في الصورة","options":["قلت دقتها","زادت دقتها ووضوحها","لم تتغير"],"answerIndex":1,"points":1},{"id":"MCQ_116","type":"mcq","text":"الصور ذات اللون الأحادي تحتاج إلى عدد بتات أقل لكل بكسل مقارنة بالصور ذات الألوان الكاملة","options":["صحيحة","خاطئة لأنها تحتاج أكثر","لا علاقة"],"answerIndex":0,"points":1},{"id":"MCQ_117","type":"mcq","text":"الهدف الأساسي من تصميم البيانات هو","options":["زيادة مساحة التخزين بدون داع","تنظيم وترتيب البيانات لسهولة الوصول إليها ومعالجتها","إبطاء سرعة البرامج"],"answerIndex":1,"points":1},{"id":"MCQ_118","type":"mcq","text":"من أهم ركائز تصميم البيانات الفعال تجنب","options":["تنظيم الجداول","تكرار البيانات غير الضروري","ربط الحقول ببعضها"],"answerIndex":1,"points":1},{"id":"MCQ_119","type":"mcq","text":"تصميم البيانات الجيد يساعد في","options":["زيادة التناقض","تقليل احتمالية حدوث تناقض أو تعارض في البيانات","حذف البيانات"],"answerIndex":1,"points":1},{"id":"MCQ_120","type":"mcq","text":"الخطوة الأولى السليمة عند تصميم هيكل بيانات لتطبيق جديد هي","options":["مسح البيانات عشوائيا","تحليل وفهم متطلبات البيانات والمعلومات المطلوبة","اختيار لغة البرمجة عشوائيا"],"answerIndex":1,"points":1},{"id":"MCQ_121","type":"mcq","text":"النظام اللوني الذي يعتمد على مزيج الأحمر والأخضر والأزرق لتوليد الألوان الرقمية يرمز له بـ","options":["CMYK","RGB","RAW"],"answerIndex":1,"points":1},{"id":"MCQ_122","type":"mcq","text":"عمق اللون Color Depth يؤثر على","options":["عدد الألوان الممكن ظهورها وحجم ملف الصورة فكلما زاد زاد عدد الألوان وحجم الملف","لا يؤثر","يقلل الألوان فقط"],"answerIndex":0,"points":1},{"id":"MCQ_123","type":"mcq","text":"الطابعات الملونة تعتمد على","options":["مزج الألوان الجمعي RGB","مزج الألوان الطرحي بدمج السماوي والأرجواني والأصفر","اللون الأسود فقط"],"answerIndex":1,"points":1},{"id":"MCQ_124","type":"mcq","text":"التنسيق النقطي Raster يعتمد على","options":["معادلات رياضية","شبكة من البكسلات","نصوص فقط"],"answerIndex":1,"points":1},{"id":"MCQ_125","type":"mcq","text":"تنسيق المتجهات Vector يعتمد على","options":["البكسلات","معادلات رياضية وخطوط وأشكال","الصور فقط"],"answerIndex":1,"points":1},{"id":"MCQ_126","type":"mcq","text":"مراحل تحويل الصور التناظرية إلى رقمية تشمل","options":["الطباعة فقط","أخذ العينات والتكميم والترميز","الحذف فقط"],"answerIndex":1,"points":1},{"id":"MCQ_127","type":"mcq","text":"التجريد Abstraction في تصميم البيانات يعني","options":["إظهار كل التفاصيل","تبسيط البيانات وإظهار الأساسيات المهمة فقط لسهولة الفهم","حذف كل البيانات"],"answerIndex":1,"points":1},{"id":"MCQ_128","type":"mcq","text":"تكوين الكمبيوتر Computer Architecture يعني","options":["البرامج فقط","التصميم والبنية التي تبني النظام الحاسوبي ومكوناته الأساسية","الإنترنت فقط"],"answerIndex":1,"points":1},{"id":"MCQ_129","type":"mcq","text":"وحدة المعالجة المركزية CPU تعتبر","options":["وحدة التخزين فقط","العقل المدبر للكمبيوتر والمسؤولة عن تنفيذ العمليات الحسابية والمنطقية","وحدة الإدخال فقط"],"answerIndex":1,"points":1},{"id":"MCQ_130","type":"mcq","text":"القطعة الإلكترونية الأساسية المسؤولة عن معالجة البيانات وتوجيه العمليات هي","options":["وحدة الذاكرة الثانوية","وحدة المعالجة المركزية CPU","وحدة الإدخال البصري"],"answerIndex":1,"points":1},{"id":"MCQ_131","type":"mcq","text":"ذاكرة الوصول العشوائي RAM","options":["دائمة لا تفقد بياناتها","تفقد محتوياتها بمجرد انقطاع التيار الكهربائي أو إيقاف تشغيل الجهاز","تحتوي على BIOS"],"answerIndex":1,"points":1},{"id":"MCQ_132","type":"mcq","text":"الذاكرة الدائمة التي تحتوي على التعليمات الأساسية لبدء تشغيل الحاسب BIOS هي","options":["ذاكرة RAM","ذاكرة التخزين المؤقت Cache","ذاكرة ROM للقراءة فقط"],"answerIndex":2,"points":1},{"id":"MCQ_133","type":"mcq","text":"الشاشة ومكبرات الصوت تصنف ضمن","options":["وحدات الإدخال","وحدات الإخراج","وحدات المعالجة"],"answerIndex":1,"points":1},{"id":"MCQ_134","type":"mcq","text":"لوحة المفاتيح والفأرة تندرج تحت","options":["وحدات الإخراج","وحدات المعالجة","وحدات الإدخال"],"answerIndex":2,"points":1},{"id":"MCQ_135","type":"mcq","text":"الوحدة المسؤولة عن إجراء العمليات الحسابية والمنطقية داخل المعالج هي","options":["وحدة التحكم Control Unit","وحدة الحساب والمنطق ALU","ذاكرة التخزين المؤقت"],"answerIndex":1,"points":1},{"id":"MCQ_136","type":"mcq","text":"وحدة التحكم Control Unit هي المسؤولة عن","options":["إجراء الحسابات فقط","إدارة وتوجيه سير العمليات داخل المعالج والتنسيق بين الوحدات","تخزين البيانات الدائم"],"answerIndex":1,"points":1},{"id":"MCQ_137","type":"mcq","text":"من أمثلة وحدات التخزين الثانوية التي تعتمد على الشرائح الإلكترونية ولا تحتوي على أجزاء متحركة","options":["الأقراص المرنة","الأقراص الصلبة الحالة SSD","الأسلاك الناقلة"],"answerIndex":1,"points":1},{"id":"MCQ_138","type":"mcq","text":"الناقل Bus في هندسة الكمبيوتر هو","options":["برنامج","مسار ينقل البيانات بين المعالج وباقي المكونات","وحدة إدخال"],"answerIndex":1,"points":1},{"id":"MCQ_139","type":"mcq","text":"لوحة الأم Motherboard وظيفتها","options":["تخزين البيانات فقط","ربط وجمع مكونات الهيكل المادي للكمبيوتر","طباعة المستندات"],"answerIndex":1,"points":1},{"id":"MCQ_140","type":"mcq","text":"وحدات التخزين الثانوية أهميتها","options":["حفظ البيانات طويلة الأجل واسترجاعها حتى بعد إيقاف الجهاز","حفظ البيانات مؤقتا فقط","إدخال البيانات"],"answerIndex":0,"points":1},{"id":"MCQ_141","type":"mcq","text":"المكونان اللذان يشكلان معا وحدة المعالجة المركزية CPU هما","options":["وحدة التحكم ووحدة الحساب والمنطق ALU","الذاكرة والقرص الصلب","لوحة المفاتيح والشاشة"],"answerIndex":0,"points":1},{"id":"MCQ_142","type":"mcq","text":"الأجهزة الطرفية Peripheral Devices هي","options":["المكونات الداخلية فقط","الأجهزة المتصلة بالحاسب مثل لوحة المفاتيح والفأرة والطابعة والشاشة","البرامج فقط"],"answerIndex":1,"points":1},{"id":"MCQ_143","type":"mcq","text":"برمجيات الكمبيوتر Software هي","options":["المكونات المادية فقط","مجموعة البرامج والتعليمات التي تشغل الحاسب وهي غير ملموسة عكس Hardware","الأسلاك فقط"],"answerIndex":1,"points":1},{"id":"MCQ_144","type":"mcq","text":"البرنامج الأساسي الذي يدير عتاد الحاسوب ويوفر بيئة تشغيلية للبرامج الأخرى هو","options":["البرمجيات التطبيقية","نظام التشغيل Operating System","المترجمات اللغوية"],"answerIndex":1,"points":1},{"id":"MCQ_145","type":"mcq","text":"البرمجيات التطبيقية تعمل مباشرة على التحكم في الأجزاء المادية دون نظام تشغيل","options":["عبارة صحيحة","عبارة خاطئة لأنها تحتاج نظام التشغيل","عبارة صحيحة دائما"],"answerIndex":1,"points":1},{"id":"MCQ_146","type":"mcq","text":"برامج معالجة النصوص ومتصفحات الإنترنت تعد من","options":["برمجيات النظام الأساسية","البرمجيات التطبيقية","المكونات المادية"],"answerIndex":1,"points":1},{"id":"MCQ_147","type":"mcq","text":"برامج مكافحة الفيروسات وأدوات تنظيف القرص تصنف ضمن","options":["البرامج الخدمية والمساعدة Utility Software","اللغات المصدرية","برمجيات الألعاب"],"answerIndex":0,"points":1},{"id":"MCQ_148","type":"mcq","text":"اللغة الوحيدة التي يفهمها معالج الكمبيوتر بشكل مباشر وتتكون من 0 و 1 هي","options":["لغة بايثون Python","لغة الآلة Machine Language","لغة التجميع Assembly"],"answerIndex":1,"points":1},{"id":"MCQ_149","type":"mcq","text":"لغات البرمجة عالية المستوى تكون","options":["قريبة من لغة الآلة وصعبة","قريبة من لغة الإنسان وسهلة الفهم مقارنة بلغة الآلة","لا يمكن فهمها"],"answerIndex":1,"points":1},{"id":"MCQ_150","type":"mcq","text":"البرمجيات مفتوحة المصدر تتيح للمطورين","options":["منع الاطلاع على الكود","الاطلاع على الكود المصدري وتعديله بحرية","دفع رسوم دائما"],"answerIndex":1,"points":1},{"id":"MCQ_151","type":"mcq","text":"نظام التشغيل المجاني ومفتوح المصدر الذي يتم تطويره بواسطة مجتمعات البرمجة هو","options":["Microsoft Windows","Linux","macOS"],"answerIndex":1,"points":1},{"id":"MCQ_152","type":"mcq","text":"العملية التي يتم فيها ترجمة جميع تعليمات الكود البرمجي دفعة واحدة قبل التشغيل تسمى","options":["التخزين الثانوي","الترجمة Compilation","الإدخال المباشر"],"answerIndex":1,"points":1},{"id":"MCQ_153","type":"mcq","text":"برامج جداول البيانات Spreadsheets تصنف كـ","options":["برمجيات نظام","برمجيات تطبيقية تخدم أغراضا محددة للمستخدم","مكونات مادية"],"answerIndex":1,"points":1},{"id":"MCQ_154","type":"mcq","text":"واجهة سطر الأوامر CUI تعتمد على","options":["الأيقونات والفأرة","كتابة الأوامر نصيا من لوحة المفاتيح","اللمس فقط"],"answerIndex":1,"points":1},{"id":"MCQ_155","type":"mcq","text":"واجهة المستخدم الرسومية GUI تعتمد على","options":["كتابة الأوامر فقط","الأيقونات والقوائم والنوافذ والفأرة","عدم وجود شاشة"],"answerIndex":1,"points":1},{"id":"MCQ_156","type":"mcq","text":"برنامج تشغيل الجهاز Device Driver هو","options":["برنامج يربط نظام التشغيل بالجهاز الطرفي ليعمل بشكل صحيح","متصفح إنترنت","لعبة"],"answerIndex":0,"points":1},{"id":"MCQ_157","type":"mcq","text":"المعيار الذي يسمح بنقل الفيديو والصوت والبيانات عبر كابل واحد هو","options":["USB","Ethernet","HDMI"],"answerIndex":2,"points":1},{"id":"MCQ_158","type":"mcq","text":"التصميم الشامل Universal Design يعني","options":["تصميم لشخص واحد","تصميم منتجات وبيئات usable لجميع الأشخاص قدر الإمكان","تصميم معقد"],"answerIndex":1,"points":1},{"id":"MCQ_159","type":"mcq","text":"العمليات المنطقية Logical Operations تمثل القيم داخل الكمبيوتر بـ","options":["1 للقيمة الصحيحة true و 0 للقيمة الخاطئة false","2 للقيمة الصحيحة","9 للقيمة الصحيحة"],"answerIndex":0,"points":1},{"id":"MCQ_160","type":"mcq","text":"الدائرة المنطقية Logic Circuit هي","options":["برنامج","دائرة كهربائية تنفذ عملية منطقية ولها مدخلات ومخرج","شاشة"],"answerIndex":1,"points":1},{"id":"MCQ_161","type":"mcq","text":"جدول الصواب Truth Table يوضح","options":["سعر الجهاز","جميع احتمالات المدخلات والمخرج المقابل لكل احتمال","لون الجهاز"],"answerIndex":1,"points":1},{"id":"MCQ_162","type":"mcq","text":"بوابة الاقتران المنطقية AND تخرج القيمة 1 فقط عندما","options":["يكون أحد المدخلات 1","تكون جميع المدخلات مساوية للقيمة 1","تكون جميع المدخلات 0"],"answerIndex":1,"points":1},{"id":"MCQ_163","type":"mcq","text":"الدائرة التي تخرج النتيجة المعاكسة للمدخل تسمى بوابة","options":["AND","OR","NOT"],"answerIndex":2,"points":1},{"id":"MCQ_164","type":"mcq","text":"بوابة الفصل المنطقية OR تخرج القيمة 0 فقط عندما","options":["يكون أحد المدخلات 1","تكون جميع المدخلات مساوية للقيمة 0","تكون جميع المدخلات 1"],"answerIndex":1,"points":1},{"id":"MCQ_165","type":"mcq","text":"إذا كان مدخلا بوابة AND هما A=1 و B=0 فإن قيمة المخرج X تساوي","options":["0","1","10"],"answerIndex":0,"points":1},{"id":"MCQ_166","type":"mcq","text":"بوابة NOT تحتوي على","options":["مدخلين ومخرج واحد","مدخل واحد ومخرج واحد","ثلاثة مدخلات"],"answerIndex":1,"points":1},{"id":"MCQ_167","type":"mcq","text":"عدد الاحتمالات الممكنة للمدخلات في جدول الصواب لبوابة منطقية ذات مدخلين هو","options":["احتمال واحد","احتمالان","4 احتمالات"],"answerIndex":2,"points":1},{"id":"MCQ_168","type":"mcq","text":"عند تمرير مخرج بوابة OR التي مدخلاها A=1 و B=0 إلى بوابة NOT فإن المخرج النهائي يساوي","options":["0","1","2"],"answerIndex":0,"points":1},{"id":"MCQ_169","type":"mcq","text":"بوابة OR تخرج 1 إذا","options":["كان هناك على الأقل مدخل واحد يساوي 1","كانت جميع المدخلات 0","كانت جميع المدخلات 1 فقط"],"answerIndex":0,"points":1},{"id":"MCQ_170","type":"mcq","text":"دائرة الجمع النصفي Half Adder تتكون من بوابات","options":["AND و OR و NOT","OR و XOR حسب الكتاب AND و XOR","NOT فقط"],"answerIndex":1,"points":1},{"id":"MCQ_171","type":"mcq","text":"الدائرة التي تأخذ في الاعتبار النقل من البت الأدنى والنقل إلى البت الأعلى تسمى","options":["دائرة الجمع النصفي Half Adder","دائرة الجمع الكامل Full Adder","بوابة النفي NOT"],"answerIndex":1,"points":1},{"id":"MCQ_172","type":"mcq","text":"في دائرة الجمع النصفي عندما يكون A=0 و B=1 فإن S و C هما","options":["S=0 و C=0","S=1 و C=0","S=0 و C=1"],"answerIndex":1,"points":1},{"id":"MCQ_173","type":"mcq","text":"عدد المدخلات في دائرة الجمع الكامل Full Adder هو","options":["مدخل واحد","مدخلان A و B","ثلاثة مدخلات A و B و Cin"],"answerIndex":2,"points":1},{"id":"MCQ_174","type":"mcq","text":"في دائرة الجمع النصفي عند إدخال A=0 و B=0 تكون S و C","options":["كلاهما 0","كلاهما 1","S=1 و C=0"],"answerIndex":0,"points":1},{"id":"MCQ_175","type":"mcq","text":"دائرة الجمع النصفي تستخدم لجمع","options":["أعداد متعددة الخانات مع نقل سابق","أعداد ثنائية مكونة من رقم واحد دون نقل سابق Cin","أعداد عشرية"],"answerIndex":1,"points":1},{"id":"MCQ_176","type":"mcq","text":"في دائرة الجمع الكامل إذا كانت المدخلات A=1 و B=1 و Cin=0 فإن S و Cout هما","options":["S=0 و Cout=1","S=1 و Cout=1","S=1 و Cout=0"],"answerIndex":0,"points":1},{"id":"MCQ_177","type":"mcq","text":"في دائرة الجمع الكامل إذا كانت المدخلات A=1 و B=0 و Cin=1 فإن S و Cout هما","options":["S=0 و Cout=1","S=1 و Cout=1","S=1 و Cout=0"],"answerIndex":0,"points":1},{"id":"MCQ_178","type":"mcq","text":"الرمز C في دائرة الجمع النصفي يمثل","options":["ناتج الجمع","قيمة النقل أو الحمل Carry الناتج عن الجمع","المدخل"],"answerIndex":1,"points":1},{"id":"MCQ_179","type":"mcq","text":"نحتاج دائرة الجمع الكامل بدلا من النصفي عند جمع الأعداد متعددة الخانات لأنها","options":["أسرع فقط","تعالج النقل القادم من الخانة الأقل Cin","لا تحتاج مدخلات"],"answerIndex":1,"points":1},{"id":"MCQ_180","type":"mcq","text":"في دائرة الجمع النصفي عندما يكون A=1 و B=1 فإن S و C هما","options":["S=0 و C=1","S=1 و C=0","S=1 و C=1"],"answerIndex":0,"points":1},{"id":"MCQ_181","type":"mcq","text":"في عملية الجمع الثنائي ناتج جمع 1001 + 0101 يساوي","options":["1110","1010","1100"],"answerIndex":0,"points":1},{"id":"MCQ_182","type":"mcq","text":"البكسل Pixel هو","options":["وحدة قياس الصوت","أصغر نقطة في الصورة الرقمية","نوع ذاكرة"],"answerIndex":1,"points":1},{"id":"MCQ_183","type":"mcq","text":"دقة الصورة Resolution تقاس بـ","options":["عدد البكسلات مثل بكسل لكل بوصة","الكيلوبايت","الميجاهرتز"],"answerIndex":0,"points":1}]};
+let currentStudent = null;
+let orderedQuestions = [];
+
+function getStorageKey(code) { return 'exam_sub_' + EXAM_DATA.examId + '_' + String(code).trim(); }
+function showMsg(text, isError) {
+    const box = document.getElementById('msgBox');
+    box.textContent = text;
+    box.className = 'msg-box no-print ' + (isError ? 'msg-err' : 'msg-ok');
+}
+function hideMsg() { document.getElementById('msgBox').classList.add('hidden'); }
+function printReport() {
+    try { window.print(); } catch (e) { showMsg('يرجى فتح الصفحة في متصفح Chrome أو Safari لاستخدام الطباعة وحفظ PDF.', true); }
+}
+function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+function normalizeKey(t) {
+    return String(t || '')
+        .replace(/[ً-ٰٟ]/g, '')
+        .replace(/[أإآا]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/[()[]{}]/g, ' ')
+        .replace(/[؟?!.,،:؛"'-_/\|]/g, ' ')
+        .toLowerCase()
+        .replace(/s+/g, ' ')
+        .trim();
+}
+function buildUniqueOrderedQuestions() {
+    const seen = new Set();
+    const pickAllUnique = (pool) => {
+        const shuffled = shuffleArray(pool);
+        const result = [];
+        for (const q of shuffled) {
+            const k = normalizeKey(q.text);
+            if (seen.has(k)) continue;
+            seen.add(k);
+            if (q.type === 'mcq') {
+                const correctText = q.options[q.answerIndex];
+                const shuffledOpts = shuffleArray(q.options);
+                result.push({ ...q, options: shuffledOpts, answerIndex: shuffledOpts.indexOf(correctText) });
+            } else {
+                result.push({ ...q });
+            }
+        }
+        return result;
+    };
+    const tfAll = pickAllUnique(EXAM_DATA.tfBank || []);
+    const mcqAll = pickAllUnique(EXAM_DATA.mcqBank || []);
+    return [...tfAll, ...mcqAll];
+}
+function loginStudent() {
+    hideMsg();
+    const code = document.getElementById('studentCodeInput').value.trim();
+    if (!code) { showMsg('يرجى إدخال كود الطالب أولاً.', true); return; }
+    const found = EXAM_DATA.students.find(s => String(s.code).trim() === code);
+    if (!found) { showMsg('كود الطالب غير مسجل في قائمة هذا الاختبار.', true); return; }
+    currentStudent = found;
+    const savedRaw = localStorage.getItem(getStorageKey(code));
+    if (savedRaw) {
+        try { showResultAndReview(JSON.parse(savedRaw), true); return; } catch (e) { localStorage.removeItem(getStorageKey(code)); }
+    }
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('quizScreen').classList.remove('hidden');
+    document.getElementById('activeStudentName').textContent = 'الطالب: ' + currentStudent.name;
+    document.getElementById('activeStudentCode').textContent = 'الكود: ' + currentStudent.code;
+    orderedQuestions = buildUniqueOrderedQuestions();
+    renderQuestions();
+    updateProgress();
+}
+function renderQuestions() {
+    const container = document.getElementById('questionsContainer');
+    container.innerHTML = '';
+    const tfList = orderedQuestions.filter(q => q.type === 'tf');
+    const mcqList = orderedQuestions.filter(q => q.type === 'mcq');
+    let qNum = 1;
+    if (tfList.length > 0) {
+        const h = document.createElement('div');
+        h.className = 'section-head';
+        h.textContent = 'أولاً: أسئلة صح وخطأ (' + tfList.length + ' أسئلة)';
+        container.appendChild(h);
+        tfList.forEach(q => container.appendChild(buildQuestionCard(q, qNum++)));
+    }
+    if (mcqList.length > 0) {
+        const h = document.createElement('div');
+        h.className = 'section-head mcq';
+        h.textContent = 'ثانياً: أسئلة الاختيار من متعدد (' + mcqList.length + ' أسئلة)';
+        container.appendChild(h);
+        mcqList.forEach(q => container.appendChild(buildQuestionCard(q, qNum++)));
+    }
+}
+function buildQuestionCard(q, displayNum) {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.innerHTML = '<div class="q-header"><h3 class="q-title"><span style="color:#38bdf8; margin-left:6px;">' + displayNum + '.</span>' + q.text + '</h3><span class="q-pts">' + q.points + ' درجة</span></div>';
+    const optsDiv = document.createElement('div');
+    optsDiv.className = q.type === 'tf' ? 'opts-tf' : 'opts-mcq';
+    q.options.forEach((opt, optIdx) => {
+        const label = document.createElement('label');
+        label.className = 'opt-label';
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'q_' + q.id;
+        input.value = optIdx;
+        input.addEventListener('change', updateProgress);
+        const span = document.createElement('span');
+        span.textContent = opt;
+        label.appendChild(input);
+        label.appendChild(span);
+        optsDiv.appendChild(label);
+    });
+    card.appendChild(optsDiv);
+    return card;
+}
+function updateProgress() {
+    let answered = 0;
+    orderedQuestions.forEach(q => {
+        if (document.querySelector('input[name="q_' + q.id + '"]:checked')) answered++;
+    });
+    document.getElementById('progressText').textContent = 'تمت الإجابة: ' + answered + ' / ' + orderedQuestions.length;
+}
+function submitExam() {
+    hideMsg();
+    let score = 0, total = 0;
+    const details = orderedQuestions.map(q => {
+        const maxPts = Number(q.points) || 0;
+        total += maxPts;
+        const checked = document.querySelector('input[name="q_' + q.id + '"]:checked');
+        const chosenIdx = checked ? parseInt(checked.value, 10) : -1;
+        const chosenText = chosenIdx >= 0 ? q.options[chosenIdx] : 'لم تتم الإجابة';
+        const correctText = q.options[q.answerIndex];
+        const isCorrect = (chosenIdx === q.answerIndex);
+        const earned = isCorrect ? maxPts : 0;
+        score += earned;
+        return { id: q.id, type: q.type, text: q.text, chosen: chosenText, correctAnswer: correctText, isCorrect, points: earned, maxPoints: maxPts };
+    });
+    const percentage = total > 0 ? Math.round((score / total) * 100) : 0;
+    const resultObj = { examId: EXAM_DATA.examId, examTitle: EXAM_DATA.examTitle, code: currentStudent.code, name: currentStudent.name, score, total, percentage, timestamp: new Date().toISOString(), details };
+    localStorage.setItem(getStorageKey(currentStudent.code), JSON.stringify(resultObj));
+    showResultAndReview(resultObj, false);
+
+    const st = document.getElementById('webhookStatus');
+    st.classList.remove('hidden');
+    if (EXAM_DATA.scriptUrl) {
+        st.className = 'msg-box msg-info no-print';
+        st.textContent = 'جاري إرسال الدرجة إلى جدول المعلم (Google Sheets)...';
+        fetch(EXAM_DATA.scriptUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(resultObj) })
+            .then(() => { st.className = 'msg-box msg-ok no-print'; st.textContent = 'تم إرسال نتيجتك بنجاح! يمكنك الآن حفظ التقرير كملف PDF.'; })
+            .catch(() => { st.className = 'msg-box msg-warn no-print'; st.textContent = 'تم حفظ نتيجتك على جهازك، وتعذر الإرسال التلقائي حالياً.'; });
+    } else {
+        st.className = 'msg-box msg-warn no-print';
+        st.textContent = 'لم يتم ربط رابط Google Sheets بعد، يمكنك حفظ النتيجة كملف PDF.';
+    }
+}
+function buildReviewCard(d, num) {
+    const isOk = !!d.isCorrect;
+    const isMcq = d.type === 'mcq';
+    const isTf = d.type === 'tf';
+    const statusLabel = isTf
+        ? ('(' + d.chosen + ') ' + (isOk ? d.maxPoints : 0))
+        : (isOk ? ('إجابة صحيحة ' + d.points + '-' + d.maxPoints) : ('خاطئة 0'));
+    let subLine = '';
+    if (isMcq) {
+        subLine = '<div class="review-sub">' +
+            '<span class="' + (isOk ? 'ans-ok-text' : 'ans-err-text') + '">اختيار الطالب: ' + d.chosen + '</span>' +
+            (isOk ? '' : ' <span class="ans-ok-text">• الصحيحة: ' + d.correctAnswer + '</span>') +
+            '</div>';
+    }
+    return '<div class="review-card ' + (isOk ? 'is-correct' : 'is-wrong') + '">' +
+        '<div class="review-row">' +
+            '<div class="review-q"><span style="color:#38bdf8; margin-left:4px;">' + num + '.</span>' + d.text + '</div>' +
+            '<span class="review-status ' + (isOk ? 'ok' : 'err') + '">' + statusLabel + '</span>' +
+        '</div>' + subLine + '</div>';
+}
+function showResultAndReview(resultObj, isReturning) {
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('quizScreen').classList.add('hidden');
+    document.getElementById('resultScreen').classList.remove('hidden');
+    document.getElementById('resStudentName').textContent = 'اسم الطالب: ' + resultObj.name;
+    document.getElementById('resStudentCode').textContent = 'كود الطالب: ' + resultObj.code;
+    document.getElementById('resTimestamp').textContent = 'تاريخ التسليم: ' + new Date(resultObj.timestamp || Date.now()).toLocaleString('ar-EG');
+    document.getElementById('resScore').textContent = resultObj.score + ' / ' + resultObj.total;
+    document.getElementById('resPercentage').textContent = 'النسبة: ' + resultObj.percentage + '%';
+    const heading = document.getElementById('resTitleHeading');
+    const banner = document.getElementById('alreadySubmittedBanner');
+    if (isReturning) {
+        heading.textContent = 'وضع المراجعة فقط';
+        heading.style.color = '#fbbf24';
+        banner.classList.remove('hidden');
+        document.getElementById('webhookStatus').classList.add('hidden');
+    } else {
+        heading.textContent = 'تم تسليم الاختبار بنجاح!';
+        heading.style.color = '#10b981';
+        banner.classList.add('hidden');
+    }
+    const rawDetails = resultObj.details || [];
+    const seenKeys = new Set();
+    const details = rawDetails.filter(d => {
+        const k = (d.type || '') + '::' + normalizeKey(d.text);
+        if (seenKeys.has(k)) return false;
+        seenKeys.add(k);
+        return true;
+    });
+    const tfDetails = details.filter(d => d.type === 'tf');
+    const mcqDetails = details.filter(d => d.type === 'mcq');
+    let html = '', n = 1;
+    if (tfDetails.length > 0) {
+        html += '<div class="section-head">أولاً: صح وخطأ</div>';
+        tfDetails.forEach(d => { html += buildReviewCard(d, n++); });
+    }
+    if (mcqDetails.length > 0) {
+        html += '<div class="section-head mcq">ثانياً: اختيار من متعدد</div>';
+        mcqDetails.forEach(d => { html += buildReviewCard(d, n++); });
+    }
+    document.getElementById('reviewList').innerHTML = html;
+}
+</script>
+</body>
+</html>
